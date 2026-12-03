@@ -106,6 +106,8 @@ src/ui/                          – plansza i partia (gra.js), grafika SVG figu
 src/main.js                      – menu i ekrany
 src/ai-worker.js                 – SI w osobnym wątku
 src/zapis.js                     – zapis lokalny
+src/siec.js                      – połączenie z serwerem online (WebSocket, wznawianie)
+serwer/online.mjs                – pokoje i sędziowanie partii online
 tools/serve.mjs, tools/sim.mjs   – serwer i symulacje balansu
 test/                            – testy
 ```
@@ -135,3 +137,25 @@ kosztu ponad 2σ (np. Piromanta 5→7, Płatnerz 3→5, Bawół 6→8, Teleporte
 tańsze: Konik Polny, Kangur, Wielbłąd, Wampir, Bombardier, Żongler; wzmocnieni: Strażnik, Harpunnik, Żołnierz).
 Znane słabe miejsce: automatyczne decki „magiczne” i „egzotyczne” dobierają słabe zestawy,
 a bot nie wykorzystuje w pełni zdolności – drużyny złożone ręcznie z tych figur grają lepiej.
+
+## Gra online
+
+W menu: **🌐 Gra online**. Jeden gracz tworzy pokój (ustala budżet, liczbę rzędów i swój kolor)
+i dostaje 5-znakowy kod oraz link. Drugi gracz wpisuje kod albo otwiera link, wybiera deck i partia rusza.
+Dostępne są wszystkie figury (jak w Piaskownicy), a deck musi zmieścić się w budżecie pokoju.
+
+- Serwer sprawdza każdy ruch własnym silnikiem gry – nie da się wysłać nielegalnego ruchu.
+- Odświeżenie strony lub chwilowa utrata internetu nie przerywa partii: gra sama wraca do pokoju.
+  Jeśli przeciwnik nie wróci w ciągu 2 minut, wygrywasz.
+- Po partii można zagrać **rewanż** (kolory się zamieniają). Wyjście z trwającej partii = poddanie.
+
+**Lokalnie / w sieci domowej:** `start.bat` uruchamia serwer z grą online. Drugi komputer w tej samej
+sieci otwiera `http://<adres-IP-tego-komputera>:8850/` (zapora Windows może zapytać o zgodę dla Node.js).
+Przy uruchomieniu przez Pythona gra online nie działa – potrzebny jest Node.js.
+
+**W internecie (Render.com):** repozytorium zawiera `render.yaml`. Serwer nie ma żadnych zależności,
+startuje komendą `npm start` i słucha na porcie ze zmiennej `PORT`. Darmowy plan Render usypia serwer
+po ~15 minutach bez ruchu – pierwsze otwarcie strony trwa wtedy do minuty.
+
+Testy online: `node test/online.mjs` (serwer + dwóch klientów) i
+`node tools/cdp.mjs test/przegladarka-online.mjs test/shots` (przeglądarka, przy działającym serwerze).
