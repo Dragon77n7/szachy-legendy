@@ -45,7 +45,7 @@ function menu() {
     h('button', { class: 'btn', onclick: decki }, '🗂 Moje Decki'),
     h('button', { class: 'btn', onclick: zasady }, '📜 Zasady gry'),
     h('button', { class: 'btn', onclick: ustawienia }, '⚙ Ustawienia'),
-    h('div', { class: 'stopka' }, 'Wersja 1.1 · kampania i piaskownica z botem, gra online ze znajomym · postęp zapisuje się automatycznie')));
+    h('div', { class: 'stopka' }, 'Wersja 1.2 · kampania i piaskownica z botem, gra online ze znajomym · postęp zapisuje się automatycznie')));
 }
 
 // ═════════════ KOLEKCJA ═════════════
@@ -255,7 +255,8 @@ function edytor(deckWe, powrot = decki) {
         onclick: () => { wybrana = wybrana === id ? null : id; odswiez(); },
         oncontextmenu: (e) => { e.preventDefault(); pokazFigure(id, kamp ? k.inv : null); },
         title: p.ruch,
-      }, ikona(id, 0), h('div', { class: 'info' }, h('div', {}, p.n), h('small', {}, `${p.cost} pkt · ${uzyte}/${lim}${p.front ? ' · piechota' : ''}`))));
+      }, ikona(id, 0), h('div', { class: 'info' }, h('div', {}, p.n), h('small', {}, `${p.cost} pkt · ${uzyte}/${lim}${p.front ? ' · piechota' : ''}`)),
+      h('button', { class: 'opis-btn', title: 'Opis figury', onclick: (e) => { e.stopPropagation(); pokazFigure(id, kamp ? k.inv : null); } }, 'ⓘ')));
     }
     // podsumowanie
     const ctx = kamp ? { budzet: k.budzet, inv: k.inv, rows: k.rzedy } : { budzet: deck.budzet || null };
@@ -311,7 +312,7 @@ function edytor(deckWe, powrot = decki) {
           h('select', { onchange: (e) => { styl = e.target.value; } }, ...Object.entries(STYLE).map(([k2, v]) => h('option', { value: k2 }, 'Styl: ' + v.nazwa))),
           h('button', { class: 'btn male', onclick: auto }, '🎲 Ułóż automatycznie'),
           h('button', { class: 'btn male', onclick: () => { const r = deck.rows; deck = { ...nowyDeck(deck.nazwa, deck.tryb, r), id: deck.id, budzet: deck.budzet }; zmiany = true; odswiez(); } }, '🧹 Wyczyść')),
-        h('div', { style: { fontSize: '13px', color: 'var(--szary)' } }, 'Kliknij figurę w palecie, a potem pole (albo przeciągnij). Kliknięcie figury na planszy ją usuwa. Prawy przycisk – opis figury. Niebieskie pola to pierwszy rząd – tylko piechota.'),
+        h('div', { style: { fontSize: '13px', color: 'var(--szary)' } }, 'Kliknij figurę w palecie, a potem pole (albo przeciągnij). Kliknięcie figury na planszy ją usuwa. ⓘ lub prawy przycisk – opis figury. Niebieskie pola to pierwszy rząd – tylko piechota.'),
         h('div', { class: 'uklad-opis' }, h('span', {}, '↑ w stronę przeciwnika'), h('span', {}, 'Twój tylny rząd ↓')),
         uklad, podsum, anal),
       h('div', { class: 'paleta' },

@@ -1,0 +1,38 @@
+// Układ na telefonie: node tools/cdp.mjs test/przegladarka-telefon.mjs test/shots-telefon (serwer na 8850)
+export default async ({ ev, shot, wait, log, send }) => {
+  const tel = (w, hh) => send('Emulation.setDeviceMetricsOverride', { width: w, height: hh, deviceScaleFactor: 2, mobile: true });
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await tel(390, 844);
+  await send('Page.navigate', { url: 'http://localhost:8850/?t=' + Date.now() });
+  await wait(2000);
+  await ev(`localStorage.clear(); location.reload()`).catch(() => {});
+  await wait(2000);
+  await ev(`window.__gra.M.ustaw('dzwiek', 0)`);
+  const szer = () => ev(`document.documentElement.scrollWidth + '/' + innerWidth + ' app:' + document.querySelector('#app').scrollWidth`);
+  await shot('t01-menu'); log('menu szer', await szer());
+  await ev(`window.__gra.kolekcja()`); await wait(600); await shot('t02-kolekcja'); log('kolekcja', await szer());
+  await ev(`document.querySelectorAll('.kafel')[6].click()`); await wait(500); await shot('t03-figura');
+  await ev(`window.__gra.kampania()`); await wait(600); await shot('t04-kampania'); log('kampania', await szer());
+  await ev(`document.querySelector('.etap').click()`); await wait(500); await shot('t05-odprawa');
+  await ev(`[...document.querySelectorAll('#modal .btn')].find(b => b.textContent.includes('Graj')).click()`); await wait(1500);
+  log('plansza', await ev(`JSON.stringify(document.querySelector('.plansza').getBoundingClientRect())`), 'szer', await szer());
+  const klik = async (pole) => ev(`(() => { const g = document.querySelector('.klik'); const r = g.getBoundingClientRect(); const P = r.width / 8; const x = '${pole}'.charCodeAt(0) - 97, y = +'${pole}'[1] - 1; g.dispatchEvent(new MouseEvent('click', { clientX: r.left + x * P + P / 2, clientY: r.top + (7 - y) * P + P / 2, bubbles: true })); })()`);
+  await klik('e2'); await wait(300);
+  log('znaczniki e2:', await ev(`document.querySelectorAll('.znacznik').length`));
+  await shot('t06-gra');
+  await klik('e4'); await wait(3000);
+  log('log:', await ev(`document.querySelectorAll('.log div').length`));
+  await shot('t07-po-ruchu');
+  await ev(`document.querySelector('#app').scrollTop = 9999`); await wait(300); await shot('t08-gra-dol');
+  await tel(844, 390); await wait(800);
+  log('poziomo plansza', await ev(`JSON.stringify(document.querySelector('.plansza').getBoundingClientRect())`));
+  await shot('t09-poziomo');
+  await tel(390, 844); await wait(500);
+  await ev(`window.__gra.piaskownica()`); await wait(600); await shot('t10-piaskownica'); log('piask', await szer());
+  await ev(`[...document.querySelectorAll('.btn')].find(b => b.textContent.includes('Nowy deck')).click()`); await wait(800);
+  await shot('t11-edytor'); log('edytor', await szer());
+  await ev(`window.__gra.onlineEkran ? window.__gra.onlineEkran() : [...document.querySelectorAll('.btn')]`); 
+  await ev(`window.__gra.menu ? window.__gra.menu() : 0`); await wait(400);
+  await ev(`[...document.querySelectorAll('.menu .btn')].find(b => b.textContent.includes('online')).click()`); await wait(800);
+  await shot('t12-online'); log('online', await szer());
+};

@@ -82,9 +82,9 @@ export class Gra {
       h('button', { class: 'btn male', onclick: () => this.wyjdz() }, '← Menu'),
       h('h2', {}, o.tytul || 'Partia'),
       this.online ? (this.statusSieci = h('span', { class: 'online-status ok' }, '🌐 Online')) : h('span', { class: 'poziom-' + o.poziom }, 'Bot: ' + POZIOM_PL[o.poziom]));
-    this.kartaBot = h('div', { class: 'karta gracz' });
-    this.kartaTy = h('div', { class: 'karta gracz' });
-    this.lewa = h('div', { class: 'kolumna' }, this.kartaBot, h('div', { style: { flex: 1 } }), this.kartaTy);
+    this.kartaBot = h('div', { class: 'karta gracz gracz-rywal' });
+    this.kartaTy = h('div', { class: 'karta gracz gracz-ty' });
+    this.lewa = h('div', { class: 'kolumna' }, this.kartaBot, h('div', { class: 'odstep', style: { flex: 1 } }), this.kartaTy);
     this.tura = h('div', { class: 'tura' });
     this.plansza = h('div', { class: 'plansza' });
     this.warstwaPol = h('div');
@@ -96,13 +96,13 @@ export class Gra {
     this.plansza.append(this.warstwaPol, this.warstwaTla, this.warstwaFig, this.warstwaZnacz, this.warstwaEf, this.klik);
     this.baner = h('div', { class: 'baner ukryty' });
     const srodek = h('div', { class: 'plansza-wrap' }, this.tura, this.plansza, this.baner);
-    this.info = h('div', { class: 'karta' });
+    this.info = h('div', { class: 'karta panel-info' });
     this.logEl = h('div', { class: 'log' });
-    const przyciski = h('div', { class: 'przyciski' },
+    const przyciski = h('div', { class: 'przyciski przyciski-gry' },
       this.online ? null : h('button', { class: 'btn male', onclick: () => this.podpowiedz() }, '💡 Podpowiedź'),
       o.cofanie ? h('button', { class: 'btn male', onclick: () => this.cofnij() }, '↶ Cofnij') : null,
       h('button', { class: 'btn male czerwony', onclick: () => this.poddaj() }, '🏳 Poddaj się'));
-    const prawa = h('div', { class: 'kolumna' }, this.info, h('div', { class: 'karta', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, h('h3', {}, 'Przebieg partii'), this.logEl), przyciski);
+    const prawa = h('div', { class: 'kolumna' }, this.info, h('div', { class: 'karta karta-log', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, h('h3', {}, 'Przebieg partii'), this.logEl), przyciski);
     this.root.append(gora, h('div', { class: 'gra' }, this.lewa, srodek, prawa));
     this.klik.addEventListener('click', (e) => this.klikniecie(e));
     this.klik.addEventListener('contextmenu', (e) => { e.preventDefault(); this.anuluj(); });
@@ -122,9 +122,19 @@ export class Gra {
   }
 
   rozmiar() {
-    const H = window.innerHeight - 178;
-    const W = Math.max(300, window.innerWidth - (window.innerWidth < 1150 ? 480 : 590) - 60);
-    const P = Math.max(40, Math.min(88, Math.floor(Math.min(H, W) / 8)));
+    const vw = window.innerWidth, vh = window.innerHeight;
+    let P;
+    if (window.matchMedia('(max-width: 820px), (max-height: 560px)').matches) {
+      // telefon: w pionie plansza na całą szerokość, w poziomie – na całą wysokość
+      const gora = this.root.querySelector('.gora')?.offsetHeight || 44;
+      if (vw > vh) P = Math.floor((vh - gora - 50) / 8);
+      else P = Math.floor(Math.min(vw - 22, vh - gora - 150) / 8);
+      P = Math.max(30, Math.min(88, P));
+    } else {
+      const H = vh - 178;
+      const W = Math.max(300, vw - (vw < 1150 ? 480 : 590) - 60);
+      P = Math.max(40, Math.min(88, Math.floor(Math.min(H, W) / 8)));
+    }
     this.P = P;
     document.documentElement.style.setProperty('--pole', P + 'px');
     if (this.warstwaPol && this.warstwaPol.children.length) {
@@ -244,7 +254,7 @@ export class Gra {
     if (!p) {
       this.info.append(h('h3', {}, 'Wybrana figura'), h('div', { style: { color: 'var(--szary)', fontSize: '13px', lineHeight: 1.5 } },
         'Kliknij figurę, aby zobaczyć jej ruchy, zdolności i efekty.', h('br'), h('br'),
-        h('span', {}, '● kropka – ruch'), h('br'), h('span', {}, '◯ czerwona obwódka – bicie'), h('br'), h('span', {}, '✛ celownik – strzał bez ruchu'), h('br'), h('span', {}, '▢ fioletowa ramka – cel zdolności'), h('br'), h('span', {}, 'Prawy przycisk lub Esc – anuluj')));
+        h('span', {}, '● kropka – ruch'), h('br'), h('span', {}, '◯ czerwona obwódka – bicie'), h('br'), h('span', {}, '✛ celownik – strzał bez ruchu'), h('br'), h('span', {}, '▢ fioletowa ramka – cel zdolności'), h('br'), h('span', {}, 'Puste pole, prawy przycisk lub Esc – anuluj')));
       return;
     }
     const d = D(p.t);

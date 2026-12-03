@@ -4,10 +4,10 @@
   --jasne: #ecd9b3; --ciemne: #a87c55; --pole: 64px;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: radial-gradient(ellipse at 50% 0%, #2d2433 0%, #17141b 60%, #0f0d12 100%); color: var(--tekst); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; overflow: hidden; }
+html, body { margin: 0; height: 100%; height: 100dvh; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; background: radial-gradient(ellipse at 50% 0%, #2d2433 0%, #17141b 60%, #0f0d12 100%); color: var(--tekst); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; overflow: hidden; }
 #app { height: 100%; display: flex; flex-direction: column; }
 h1, h2, h3, .serif { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 .ladowanie { margin: auto; font-size: 22px; color: var(--szary); }
 .btn { background: linear-gradient(#3a3144, #2b2433); border: 1px solid var(--linia); border-radius: 8px; padding: 8px 16px; transition: .15s; }
 .btn:hover { border-color: var(--zloto); background: linear-gradient(#4a3f57, #342b3e); }
@@ -165,15 +165,15 @@ input[type=range] { padding: 0; accent-color: var(--zloto); }
 .znaczek-tryb.kampania { background: #5c4a1a; }
 .edytor { flex: 1; display: grid; grid-template-columns: 1fr 380px; gap: 14px; padding: 10px 18px; min-height: 0; }
 .edytor-lewa { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; }
-.uklad { display: grid; grid-template-columns: repeat(8, 70px); gap: 0; border: 8px solid #3b2a1c; width: max-content; border-radius: 4px; }
-.uklad .slot { width: 70px; height: 70px; position: relative; cursor: pointer; }
+.uklad { --slot: min(70px, calc((100vw - 52px) / 8)); display: grid; grid-template-columns: repeat(8, var(--slot)); gap: 0; border: 8px solid #3b2a1c; width: max-content; border-radius: 4px; }
+.uklad .slot { width: var(--slot); height: var(--slot); position: relative; cursor: pointer; }
 .uklad .slot.j { background: var(--jasne); } .uklad .slot.c { background: var(--ciemne); }
 .uklad .slot.front { box-shadow: inset 0 0 0 3px rgba(90, 169, 230, .5); }
 .uklad .slot:hover { filter: brightness(1.1); }
 .uklad .slot.cel { box-shadow: inset 0 0 0 4px var(--zloto); }
 .uklad .slot svg { width: 100%; height: 100%; }
 .uklad .slot .c-koszt { position: absolute; right: 2px; bottom: 1px; font-size: 11px; background: rgba(0,0,0,.55); color: #ffe8a8; border-radius: 6px; padding: 0 4px; }
-.uklad-opis { display: flex; justify-content: space-between; width: 576px; font-size: 12px; color: var(--szary); }
+.uklad-opis { display: flex; justify-content: space-between; width: calc(var(--slot, 70px) * 8 + 16px); max-width: 100%; font-size: 12px; color: var(--szary); }
 .paleta { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-radius: 10px; border: 1px solid #3a3242; }
 .paleta .lista { overflow-y: auto; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
 .paleta .el { display: flex; align-items: center; gap: 6px; background: #2b2433; border: 1px solid #3a3242; border-radius: 8px; padding: 3px 6px; cursor: pointer; font-size: 13px; }
@@ -183,6 +183,8 @@ input[type=range] { padding: 0; accent-color: var(--zloto); }
 .paleta .el .ik { width: 38px; height: 38px; flex: none; }
 .paleta .el .info { flex: 1; line-height: 1.2; }
 .paleta .el .info small { color: var(--szary); }
+.paleta .el .opis-btn { background: none; border: 1px solid #4a3f55; border-radius: 50%; width: 26px; height: 26px; padding: 0; flex: none; color: var(--szary); font-size: 14px; line-height: 1; }
+.paleta .el .opis-btn:hover { color: var(--zloto2); border-color: var(--zloto); }
 .osie { display: grid; grid-template-columns: 110px 1fr 34px; gap: 4px 8px; align-items: center; font-size: 13px; }
 .os { height: 10px; background: #1b1720; border-radius: 5px; overflow: hidden; }
 .os div { height: 100%; background: linear-gradient(90deg, #8f6a17, #f3d27a); }
@@ -254,3 +256,100 @@ input[type=range] { padding: 0; accent-color: var(--zloto); }
 @keyframes puls { 50% { opacity: .45; } }
 .kod-wejscie { text-transform: uppercase; letter-spacing: 6px; font-size: 22px; text-align: center; }
 .info-pokoju { background: rgba(255,255,255,.05); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+
+/* ══════════ TELEFON ══════════ */
+@media (hover: none) {
+  .btn:hover { border-color: var(--linia); background: linear-gradient(#3a3144, #2b2433); }
+  .btn.glowny:hover { filter: none; background: linear-gradient(#c99a2e, #8f6a17); border-color: var(--zloto2); }
+  .kafel:hover, .etap:hover:not(.zamkniety) { transform: none; }
+}
+@media (max-width: 820px), (max-height: 560px) {
+  html, body { font-size: 14px; }
+  #app { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .gora { gap: 8px; padding: 6px 10px; padding-top: max(6px, env(safe-area-inset-top)); flex-wrap: wrap; position: sticky; top: 0; z-index: 20; background: #1a161f; }
+  .gora h2 { font-size: 18px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .btn { padding: 8px 12px; }
+  .btn.male { padding: 7px 10px; font-size: 13px; }
+  input, select { font-size: 16px; } /* iOS nie powiększa wtedy strony przy wpisywaniu */
+  .przewijane { overflow: visible; flex: none; }
+
+  /* menu */
+  .menu { padding: 16px 12px calc(20px + env(safe-area-inset-bottom)); gap: 9px; }
+  .menu h1 { font-size: clamp(30px, 9vw, 44px); line-height: 1.1; }
+  .menu .pod { font-size: 15px; margin-bottom: 8px; }
+  .menu .btn { width: min(300px, 86vw); font-size: 17px; padding: 11px; }
+  .menu .figurki div { width: clamp(30px, 10vw, 48px); height: clamp(30px, 10vw, 48px); }
+
+  /* partia – pion: rywal, plansza, ty, figura, przyciski, przebieg */
+  .gra { display: flex; flex-direction: column; gap: 6px; padding: 6px 6px calc(10px + env(safe-area-inset-bottom)); flex: none; }
+  .gra > .kolumna { display: contents; }
+  .gra .odstep { display: none; }
+  .gracz-rywal { order: 1; } .plansza-wrap { order: 2; } .gracz-ty { order: 3; }
+  .panel-info { order: 4; } .przyciski-gry { order: 5; } .karta-log { order: 6; }
+  .karta { padding: 7px 10px; }
+  .gracz { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .gracz .naglowek b { font-size: 15px !important; }
+  .status-krola { font-size: 12px; padding: 2px 7px; }
+  .zbite { min-height: 0; flex-basis: 100%; }
+  .zbite:empty { display: none; }
+  .zbite div { width: 20px; height: 20px; }
+  .plansza-wrap { gap: 4px; }
+  .tura { font-size: 17px; min-height: 22px; }
+  .plansza { border-width: 5px; touch-action: manipulation; }
+  .pole .wsp { font-size: 8px; }
+  .baner { font-size: 13px; padding: 6px 8px; flex-wrap: wrap; width: 100%; }
+  .karta-log { flex: none !important; }
+  .log { max-height: 180px; min-height: 60px; }
+  .przyciski-gry { justify-content: center; }
+  .przyciski-gry .btn { flex: 1; min-width: 100px; }
+  .znaczek { font-size: 9px; line-height: 13px; min-width: 13px; padding: 0 2px; }
+  .figura-karta .ikona { width: 52px; height: 52px; }
+  #toast { bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 92%; font-size: 14px; }
+
+  /* okna */
+  .okno { padding: 14px 14px; width: calc(100% - 16px); max-height: calc(100% - 16px); border-radius: 12px; }
+  .okno .stopka { justify-content: center; }
+  .okno .stopka .btn { flex: 1 1 auto; }
+  .szczegoly { grid-template-columns: 1fr; gap: 10px; }
+  .szczegoly .duza { width: 140px; height: 140px; margin: 0 auto; }
+  .wybor-promocji { flex-wrap: wrap; }
+  .wybor-promocji button { width: 76px; height: 96px; font-size: 12px; }
+
+  /* kolekcja / decki */
+  .filtry { padding: 8px 10px; }
+  .filtry input { width: 100% !important; }
+  .filtry > span { margin-left: 0 !important; font-size: 12px; }
+  .siatka { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 7px; padding: 0 10px 20px; }
+  .kafel .ik { width: 60px; height: 60px; }
+  .kafel .n { font-size: 13px; }
+  .decki-lista { grid-template-columns: 1fr; padding: 10px; }
+  .edytor { display: flex; flex-direction: column; padding: 8px 10px 20px; flex: none; }
+  .edytor-lewa { overflow: visible; }
+  .edytor-lewa input[maxlength] { width: 100% !important; }
+  .uklad { --slot: min(70px, calc((100vw - 36px) / 8)); border-width: 6px; }
+  .paleta { max-height: 70vh; }
+  .paleta .lista { grid-template-columns: 1fr 1fr; }
+  .paleta .el { font-size: 12px; }
+  .paleta .el .ik { width: 32px; height: 32px; }
+  .osie { grid-template-columns: 96px 1fr 30px; }
+
+  /* kampania */
+  .gora .pasek-postepu { width: 100%; }
+  .gora > div[style] { flex-basis: 100%; order: 5; text-align: left !important; }
+  .rozdzialy { padding: 8px 10px; flex-wrap: nowrap; overflow-x: auto; }
+  .rozdzialy .btn { white-space: nowrap; }
+  .rozdzial-opis { padding: 0 10px; }
+  .etapy { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; padding: 10px; }
+  .etap .ik { width: 52px; height: 52px; }
+
+  /* formularze */
+  .formularz { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
+  .zasady { padding: 6px 14px 30px; }
+  .kod-pokoju { font-size: 40px; letter-spacing: 6px; }
+}
+/* telefon w poziomie: plansza z lewej, reszta przewijana z prawej */
+@media (max-height: 560px) and (orientation: landscape) {
+  .gra { display: grid; grid-template-columns: auto 1fr; align-items: start; }
+  .plansza-wrap { grid-column: 1; grid-row: 1 / span 6; position: sticky; top: 50px; }
+  .gracz-rywal, .gracz-ty, .panel-info, .przyciski-gry, .karta-log { grid-column: 2; }
+}
