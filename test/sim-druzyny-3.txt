@@ -1,0 +1,13 @@
+
+Turniej drużyn (budżet ~54, 8 gier na parę):
+Demon+Teleportery (54)          67%      63 --   69  38  44 100 100  63  63
+Klasyczna+ (54)                 65%     --   38  69  63  50  94  81  44  81
+Zasięg+Kontrola (56)            64%      50  56  88  81 --   56  94  56  31
+Agresywna (52)                  64%      56  38  31  94  44  88  81 --   81
+Obronna (54)                    57%      19  38  63  75  69  94  81  19 -- 
+Idioci+Kamieniarze (54)         49%      31  31 --   38  13  75 100  69  38
+Błazen+Obrońcy (57)             39%      38  63  63 --   19  44  56   6  25
+Same zdolności (54)             27%       6   0  25  56  44 --   63  13   6
+Egzotyczna (54)                 18%      19   0   0  44   6  38 --   19  19
+Zakończenia: {"50":3,"mat":161,"ocena":91,"powtorzenie":28,"pat":5} śr. półruchów: 135
+(czas 507 s)

@@ -1,0 +1,107 @@
+
+Kalibracja: wynik ≈ 0.547 + 0.022 × (różnica punktów)
+figura           koszt wynik efekt.różnica sugestia
+Goniec→Pionek          0.38    -8.0 
+Goniec→puste           0.50    -2.2 
+Goniec→Wieża           0.69     6.5 
+Goniec→Hetman          0.66     5.0 
+Goniec→Smok(7)         0.53    -0.7 
+hetman           9     0.72     7.9    ~10.9  <<<
+wieza            5     0.53    -0.7    ~2.3  <<<
+goniec           3     0.56     0.7    ~3.7
+skoczek          3     0.69     6.5    ~9.5  <<<
+blazen           3     0.53    -0.7    ~2.3
+demon            6     0.63     3.6    ~6.6
+idiota           3     0.63     3.6    ~2.8
+wielblad         2     0.34    -9.4    ~-6.4  <<<
+teleporter       4     0.75     9.4    ~12.4  <<<
+kamieniarz       4     0.78    10.8    ~6.4  <<<
+zebra            2     0.56     0.7    ~3.7  <<<
+zyrafa           2     0.38    -8.0    ~-5.0  <<<
+giermek          1     0.59     2.1    ~2.1
+doradca          1     0.47    -3.6    ~-0.8  <<<
+slon             1     0.44    -5.1    ~-2.1  <<<
+taran            1     0.50    -2.2    ~0.8
+rycerz           3     0.56     0.7    ~3.7
+akrobata         2     0.44    -5.1    ~-2.1  <<<
+kirin            2     0.47    -3.6    ~-0.6  <<<
+pancernik        2     0.63     3.6    ~6.6  <<<
+gnu              5     0.81    12.3    ~15.3  <<<
+bawol            6     0.84    13.7    ~16.7  <<<
+centaur          5     0.56     0.7    ~3.7
+kardynal         7     0.66     5.0    ~8.0
+kanclerz         8     0.75     9.4    ~12.4  <<<
+amazonka         12    0.69     6.5    ~9.5  <<<
+smok             7     0.41    -6.5    ~-3.5  <<<
+pegaz            5     0.50    -2.2    ~0.8  <<<
+nocnyJezdziec    5     0.66     5.0    ~8.0  <<<
+jednorozec       4     0.53    -0.7    ~2.3  <<<
+wiwerna          4     0.50    -2.2    ~0.8  <<<
+zwiadowca        1     0.41    -6.5    ~-2.3  <<<
+zolnierz         1     0.25   -13.8    ~-5.9  <<<
+tarczownik       2     0.59     2.1    ~2.1
+pikinier         2     0.66     5.0    ~3.5  <<<
+chlop            1     0.44    -5.1    ~-1.5  <<<
+srebrny          2     0.50    -2.2    ~-0.1  <<<
+zloty            3     0.56     0.7    ~1.4  <<<
+wlocznik         2     0.47    -3.6    ~-0.8  <<<
+bastion          3     0.69     6.5    ~9.5  <<<
+ksiezniczka      5     0.47    -3.6    ~-0.6  <<<
+wedrowiec        5     0.47    -3.6    ~-0.6  <<<
+rykoszet         4     0.59     2.1    ~5.1
+gryf             6     0.69     6.5    ~9.5  <<<
+mantykora        5     0.50    -2.2    ~0.8  <<<
+roza             6     0.59     2.1    ~5.1
+konikPolny       2     0.22   -15.2    ~-12.2  <<<
+kangur           2     0.34    -9.4    ~-6.4  <<<
+armata           4     0.47    -3.6    ~-0.6  <<<
+mozdzierz        3     0.41    -6.5    ~-3.5  <<<
+balista          5     0.56     0.7    ~3.7
+szarancza        3     0.53    -0.7    ~2.3
+odstepca         5     0.50    -2.2    ~0.8  <<<
+pajak            6     0.81    12.3    ~15.3  <<<
+lis              3     0.41    -6.5    ~-3.5  <<<
+ogr              3     0.38    -8.0    ~-5.0  <<<
+sokolnik         4     0.47    -3.6    ~-0.6  <<<
+husarz           4     0.69     6.5    ~9.5  <<<
+lucznik          4     0.41    -6.5    ~-3.5  <<<
+kusznik          3     0.69     6.5    ~9.5  <<<
+katapulta        4     0.41    -6.5    ~-3.5  <<<
+zniwiarz         4     0.50    -2.2    ~0.8  <<<
+harpunnik        3     0.25   -13.8    ~-10.8  <<<
+bombardier       3     0.31   -10.9    ~-7.9  <<<
+feniks           5     0.63     3.6    ~6.6  <<<
+nekromanta       5     0.44    -5.1    ~-2.1  <<<
+kaplan           3     0.56     0.7    ~3.7
+magLodu          5     0.50    -2.2    ~0.8  <<<
+iluzjonista      4     0.53    -0.7    ~2.3  <<<
+szaman           4     0.38    -8.0    ~-5.0  <<<
+mysliwy          3     0.44    -5.1    ~-2.1  <<<
+golem            3     0.41    -6.5    ~-3.5  <<<
+asasyn           5     0.72     7.9    ~10.9  <<<
+cien             4     0.44    -5.1    ~-2.1  <<<
+paladyn          5     0.50    -2.2    ~0.8  <<<
+dowodca          4     0.53    -0.7    ~2.3  <<<
+meduza           4     0.75     9.4    ~12.4  <<<
+wampir           3     0.31   -10.9    ~-7.9  <<<
+berserker        4     0.59     2.1    ~5.1
+lustro           4     0.59     2.1    ~5.1
+alchemik         3     0.69     6.5    ~9.5  <<<
+szpieg           3     0.47    -3.6    ~-0.6  <<<
+platnerz         3     0.84    13.7    ~16.7  <<<
+druid            5     0.47    -3.6    ~-0.6  <<<
+widmo            4     0.75     9.4    ~12.4  <<<
+zongler          3     0.28   -12.3    ~-9.3  <<<
+poslaniec        4     0.59     2.1    ~5.1
+mnich            3     0.66     5.0    ~8.0  <<<
+bard             3     0.59     2.1    ~5.1  <<<
+kat              5     0.41    -6.5    ~-3.5  <<<
+wiedzma          6     0.69     6.5    ~9.5  <<<
+piromanta        5     0.91    16.6    ~19.6  <<<
+straznik         3     0.25   -13.8    ~-10.8  <<<
+gwardzista       3     0.53    -0.7    ~2.3
+hydra            4     0.56     0.7    ~3.7
+topornik         4     0.56     0.7    ~3.7
+chimera          4     0.59     2.1    ~5.1
+most             3     0.47    -3.6    ~-0.6  <<<
+(czas 1538 s)

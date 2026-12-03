@@ -1,0 +1,13 @@
+
+Turniej drużyn (budżet ~54, 8 gier na parę):
+Agresywna (54)                  75%      69  88  50  81  56  94  88 --   75
+Zasięg+Kontrola (54)            59%      69  75  63  44 --   75  63  44  44
+Obronna (54)                    56%      69  25  56 100  56  69  50  25 -- 
+Idioci+Kamieniarze (54)         54%      31  38 --   63  38  81  88  50  44
+Klasyczna+ (54)                 52%     --   63  69  81  31  56  50  31  31
+Demon+Teleportery (54)          51%      38 --   63  56  25  88  50  13  75
+Egzotyczna (54)                 39%      50  50  13  63  38  38 --   13  50
+Same zdolności (54)             34%      44  13  19  75  25 --   63   6  31
+Błazen+Obrońcy (56)             30%      19  44  38 --   56  25  38  19   0
+Zakończenia: {"50":3,"ocena":128,"mat":127,"powtorzenie":24,"pat":6} śr. półruchów: 149
+(czas 601 s)

@@ -1,0 +1,9 @@
+# Render.com: New + > Blueprint > wskaż to repozytorium (albo New + > Web Service z tymi samymi ustawieniami).
+services:
+  - type: web
+    name: szachy-legendy
+    runtime: node
+    plan: free
+    buildCommand: echo "brak budowania - gra nie ma zaleznosci"
+    startCommand: npm start
+    healthCheckPath: /health
